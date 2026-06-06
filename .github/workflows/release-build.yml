@@ -103,7 +103,7 @@ jobs:
 
           make defconfig
 
-          make package/luci-theme-argon/compile -j$(nproc)
+          make package/luci-theme-design/compile -j$(nproc)
 
           mkdir -p ../output/ipk/${{ matrix.tag }}
           cp bin/packages/x86_64/base/*.ipk ../output/ipk/${{ matrix.tag }}/
