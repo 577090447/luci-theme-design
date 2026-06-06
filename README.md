@@ -1,4 +1,4 @@
-# Luci Theme Design
+<h1 align="center">🎨 Design Theme for OpenWrt LuCI</h1>
 
 <div align="center">
 
