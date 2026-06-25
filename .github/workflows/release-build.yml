@@ -12,7 +12,7 @@ jobs:
     name: Check Version
     runs-on: ubuntu-24.04
     outputs:
-      argon_version: ${{ steps.check.outputs.latest_version }}
+      design_version: ${{ steps.check.outputs.latest_version }}
       has_update: ${{ steps.check.outputs.has_update }}
       
     steps:
@@ -37,8 +37,8 @@ jobs:
           echo "latest_release: $latest_release"
           echo "has_update: $has_update"
 
-  build_argon:
-    name: Build Argon ${{ matrix.tag }} (${{ matrix.type }})
+  build_design:
+    name: Build Design ${{ matrix.tag }} (${{ matrix.type }})
     needs: check_version
     if: needs.check_version.outputs.has_update == 'true'
     runs-on: ubuntu-latest
@@ -133,7 +133,7 @@ jobs:
 
   release:
     name: Create Release
-    needs: [check_version, build_argon]
+    needs: [check_version, build_design]
     if: needs.check_version.outputs.has_update == 'true'
     runs-on: ubuntu-latest
 
@@ -148,6 +148,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          tag_name: ${{ needs.check_version.outputs.argon_version }}
+          tag_name: ${{ needs.check_version.outputs.design_version }}
           name: "For openwrt official Snapshots LuCI master"
           files: output/**/*
