@@ -1,5 +1,5 @@
 {#
-	Design Theme — ZeroWrt Login
+	Design Theme — Login
 	Copyright 2025 MomoFlora
 	Licensed to the public under the Apache License 2.0
 -#}
@@ -8,7 +8,7 @@
 import { access } from 'fs';
 
 const boardinfo = ubus.call('system', 'board') ?? {};
-const hostname = striptags(boardinfo?.hostname ?? 'ZeroWrt');
+const hostname = striptags(boardinfo?.hostname ?? 'OpenWrt');
 const theme_rev = `${version?.luciversion ?? 'dev'}-designfix-20260418i`;
 
 http.prepare_content('text/html; charset=UTF-8');
@@ -21,7 +21,7 @@ http.prepare_content('text/html; charset=UTF-8');
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<title>{{ hostname }} - LuCI</title>
+<title>OpenWrt - LuCI</title>
 <meta name="format-detection" content="telephone=no">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -31,7 +31,7 @@ http.prepare_content('text/html; charset=UTF-8');
 <link rel="apple-touch-icon" sizes="192x192" href="{{ media }}/images/icon.png">
 <style>
 	/* ============================================================
-	   ZeroWrt Login — Landscape bg · Glass card · Clean & minimal
+	   Design Login — Landscape bg · Glass card · Clean & minimal
 	   ============================================================ */
 	*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 	html,body{height:100%}
@@ -122,7 +122,7 @@ http.prepare_content('text/html; charset=UTF-8');
 			0 0 0 5px rgba(94,166,155,.08),
 			0 0 0 10px rgba(94,166,155,.04),
 			0 6px 20px rgba(0,0,0,.08);
-		margin:0 auto 1.4rem;padding:8px;
+		margin:0 auto 2rem;padding:8px;
 		transition:box-shadow .3s ease,transform .25s ease
 	}
 	.login-card .login-logo:hover{
@@ -137,11 +137,6 @@ http.prepare_content('text/html; charset=UTF-8');
 	/* ============================================================
 	   Brand text
 	   ============================================================ */
-	.login-card .hostname{
-		font-family:'genjyuugothic-medium',-apple-system,'Microsoft Yahei',sans-serif;
-		font-size:1.4rem;font-weight:700;color:#1a1a2e;
-		margin:0 0 1.6rem;letter-spacing:.02em
-	}
 
 	/* ============================================================
 	   Form
@@ -288,8 +283,6 @@ http.prepare_content('text/html; charset=UTF-8');
 				0 16px 40px rgba(0,0,0,.4),
 				0 40px 96px rgba(0,0,0,.5)
 		}
-		.login-card .hostname{color:#e8eaf0}
-		.login-card .hostname{color:#8c9098}
 		.login-card input[type="text"],
 		.login-card input[type="password"]{
 			color:#d8dae0;background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1)
@@ -314,7 +307,6 @@ http.prepare_content('text/html; charset=UTF-8');
 			max-width:calc(100vw - 2rem)
 		}
 		.login-card .login-logo{width:80px;height:80px;border-radius:18px;padding:6px}
-		.login-card .hostname{font-size:1.2rem}
 		.login-page{padding:1rem}
 	}
 </style>
@@ -332,7 +324,6 @@ http.prepare_content('text/html; charset=UTF-8');
 			<img src="{{ media }}/images/logo512.png" alt="Logo">
 		</div>
 
-		<div class="hostname">{{ hostname }}</div>
 
 		{% if (errcode): %}
 		<div class="errorbox">用户名或密码错误，请重试。</div>
