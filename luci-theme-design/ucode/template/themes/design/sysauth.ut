@@ -112,27 +112,27 @@ http.prepare_content('text/html; charset=UTF-8');
 	}
 
 	/* ============================================================
-	   Logo — large ZeroWrt icon
+	   Logo
 	   ============================================================ */
 	.login-card .login-logo{
 		display:inline-flex;align-items:center;justify-content:center;
-		width:80px;height:80px;border-radius:20px;
-		background:linear-gradient(135deg,#5ea69b,#3d8b80);
+		width:96px;height:96px;border-radius:22px;
+		background:rgba(255,255,255,.5);
 		box-shadow:
-			0 0 0 5px rgba(94,166,155,.1),
-			0 0 0 10px rgba(94,166,155,.05),
-			0 6px 20px rgba(94,166,155,.22);
-		margin:0 auto 1.4rem;padding:18px;
+			0 0 0 5px rgba(94,166,155,.08),
+			0 0 0 10px rgba(94,166,155,.04),
+			0 6px 20px rgba(0,0,0,.08);
+		margin:0 auto 1.4rem;padding:8px;
 		transition:box-shadow .3s ease,transform .25s ease
 	}
 	.login-card .login-logo:hover{
 		transform:scale(1.05);
 		box-shadow:
-			0 0 0 5px rgba(94,166,155,.16),
-			0 0 0 12px rgba(94,166,155,.07),
-			0 8px 28px rgba(94,166,155,.32)
+			0 0 0 5px rgba(94,166,155,.14),
+			0 0 0 14px rgba(94,166,155,.06),
+			0 8px 28px rgba(0,0,0,.12)
 	}
-	.login-card .login-logo svg{width:100%;height:100%;display:block}
+	.login-card .login-logo img{width:100%;height:100%;display:block;border-radius:16px}
 
 	/* ============================================================
 	   Brand text
@@ -313,7 +313,7 @@ http.prepare_content('text/html; charset=UTF-8');
 			border-radius:16px;
 			max-width:calc(100vw - 2rem)
 		}
-		.login-card .login-logo{width:66px;height:66px;border-radius:17px;padding:15px}
+		.login-card .login-logo{width:80px;height:80px;border-radius:18px;padding:6px}
 		.login-card .hostname{font-size:1.2rem}
 		.login-page{padding:1rem}
 	}
@@ -327,14 +327,9 @@ http.prepare_content('text/html; charset=UTF-8');
 <div class="login-page">
 
 	<div class="login-card">
-		<!-- Logo — OpenWrt-style icon -->
+		<!-- Logo -->
 		<div class="login-logo">
-			<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-				<!-- OpenWrt-inspired diamond/chevron logo -->
-				<polygon points="12,2 22,12 12,22 2,12" fill="rgba(255,255,255,.15)"/>
-				<polyline points="8,8 12,12 16,8"/>
-				<polyline points="8,16 12,12 16,16"/>
-			</svg>
+			<img src="{{ media }}/images/logo512.png" alt="Logo">
 		</div>
 
 		<div class="hostname">{{ hostname }}</div>
