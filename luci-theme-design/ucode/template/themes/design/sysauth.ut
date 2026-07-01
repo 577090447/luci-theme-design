@@ -1,5 +1,5 @@
 {#
-	Design Theme — Refined Login Card (Teal Glass)
+	Design Theme — Professional Login with Landscape Background
 	Copyright 2025 MomoFlora
 	Licensed to the public under the Apache License 2.0
 -#}
@@ -25,15 +25,14 @@ http.prepare_content('text/html; charset=UTF-8');
 <meta name="format-detection" content="telephone=no">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#5ea69b">
+<meta name="theme-color" content="#1a1a2e">
 <link rel="shortcut icon" href="{{ media }}/favicon.ico">
 <link rel="icon" href="{{ media }}/images/icon.png" sizes="192x192">
 <link rel="apple-touch-icon" sizes="192x192" href="{{ media }}/images/icon.png">
 <style>
 	/* ============================================================
-	   Design Theme — Login (Teal Glass Card)
-	   Matches theme palette: #5ea69b accent, #f1f4f5 bg,
-	   8px radii, subtle shadows, #948FE1 focus ring
+	   Design Theme — Login Page
+	   Landscape photo bg · Frosted glass card · Professional finish
 	   ============================================================ */
 	*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 	html,body{height:100%}
@@ -43,236 +42,296 @@ http.prepare_content('text/html; charset=UTF-8');
 		-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale
 	}
 
-	/* === Teal Gradient Background (animated) === */
+	/* ============================================================
+	   Background — landscape photo with overlay
+	   Replace the Unsplash URL below with your own image:
+	   {{ media }}/images/login-bg.jpg
+	   ============================================================ */
 	.login-bg{
 		position:fixed;inset:0;z-index:0;
-		background:linear-gradient(-45deg,#5ea69b,#3d8b80,#4a9489,#51c291,#5ea69b,#3d8b80);
-		background-size:400% 400%;
-		animation:bgShift 20s ease infinite
+		/* Primary: local image, fallback: Unsplash mountain landscape */
+		background:
+			url('{{ media }}/images/login-bg.jpg') center/cover no-repeat;
+		/* If local image not found, browser will show the fallback set on .login-bg-fallback */
 	}
-	/* subtle overlay for depth */
-	.login-bg::after{
-		content:'';position:absolute;inset:0;
-		background:radial-gradient(ellipse at 30% 70%,rgba(255,255,255,.08) 0%,transparent 55%),
-		           radial-gradient(ellipse at 70% 30%,rgba(255,255,255,.05) 0%,transparent 55%),
-		           radial-gradient(ellipse at 50% 50%,rgba(0,0,0,.1) 0%,transparent 70%)
+	.login-bg-fallback{
+		position:fixed;inset:0;z-index:-1;
+		background:
+			url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1920&q=80')
+			center/cover no-repeat;
+		background-color:#2c3e50
+	}
+	/* Dark overlay for text readability */
+	.login-bg-overlay{
+		position:fixed;inset:0;z-index:0;
+		background:linear-gradient(
+			180deg,
+			rgba(0,0,0,.35) 0%,
+			rgba(0,0,0,.25) 40%,
+			rgba(0,0,0,.45) 100%
+		)
 	}
 
-	@keyframes bgShift{
-		0%{background-position:0% 50%}
-		25%{background-position:100% 0%}
-		50%{background-position:100% 100%}
-		75%{background-position:0% 100%}
-		100%{background-position:0% 50%}
-	}
-
-	/* === Page wrapper (centered card) === */
+	/* ============================================================
+	   Page wrapper
+	   ============================================================ */
 	.login-page{
 		position:relative;z-index:1;
 		display:flex;align-items:center;justify-content:center;
 		min-height:100vh;padding:1.5rem
 	}
 
-	/* === Glass Card === */
+	/* ============================================================
+	   Card — frosted glass, layered shadows, refined
+	   ============================================================ */
 	.login-card{
 		position:relative;
-		width:100%;max-width:400px;
-		background:rgba(255,255,255,.94);
-		backdrop-filter:blur(20px);
-		-webkit-backdrop-filter:blur(20px);
-		border-radius:16px;
-		border:1.5px solid rgba(94,166,155,.25);
-		padding:2.5rem 2rem 2rem;
+		width:100%;max-width:420px;
+		/* Frosted glass */
+		background:rgba(255,255,255,.88);
+		backdrop-filter:blur(32px) saturate(1.4);
+		-webkit-backdrop-filter:blur(32px) saturate(1.4);
+		border-radius:20px;
+		/* Subtle border — light at top, darker at bottom */
+		border:1px solid rgba(255,255,255,.5);
+		padding:2.8rem 2.2rem 2.2rem;
 		text-align:center;
-		/* matching theme's subtle shadow style, slightly elevated for card presence */
-		box-shadow:3px 3px 3px rgba(0,0,0,.05),
-		            0 8px 32px rgba(94,166,155,.12),
-		            0 2px 8px rgba(0,0,0,.04);
-		transition:border-color .3s ease,box-shadow .3s ease,transform .3s ease;
-		animation:cardIn .5s cubic-bezier(.22,.61,.36,1) both
+		/* Layered shadow for depth */
+		box-shadow:
+			0 1px 0 rgba(255,255,255,.3) inset,
+			0 0 0 1px rgba(0,0,0,.04),
+			0 2px 4px rgba(0,0,0,.06),
+			0 8px 24px rgba(0,0,0,.1),
+			0 24px 64px rgba(0,0,0,.15);
+		transition:box-shadow .4s ease,transform .3s ease;
+		animation:cardIn .6s cubic-bezier(.16,1,.3,1) both
 	}
 
 	@keyframes cardIn{
-		from{opacity:0;transform:translateY(20px) scale(.97)}
+		from{opacity:0;transform:translateY(28px) scale(.95)}
 		to{opacity:1;transform:translateY(0) scale(1)}
 	}
 
-	.login-card:hover{
-		border-color:rgba(94,166,155,.45);
-		box-shadow:3px 3px 3px rgba(0,0,0,.06),
-		            0 12px 40px rgba(94,166,155,.18),
-		            0 4px 12px rgba(0,0,0,.06);
-		transform:translateY(-1px)
+	/* Subtle top-light accent line */
+	.login-card::before{
+		content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);
+		width:60%;height:1px;
+		background:linear-gradient(90deg,transparent,rgba(94,166,155,.35),transparent);
+		border-radius:1px
 	}
 
-	/* === Logo === */
+	.login-card:hover{
+		box-shadow:
+			0 1px 0 rgba(255,255,255,.35) inset,
+			0 0 0 1px rgba(0,0,0,.05),
+			0 4px 8px rgba(0,0,0,.08),
+			0 12px 32px rgba(0,0,0,.14),
+			0 32px 80px rgba(0,0,0,.2);
+		transform:translateY(-2px)
+	}
+
+	/* ============================================================
+	   Logo — elegant with accent ring
+	   ============================================================ */
 	.login-card .login-logo{
 		display:inline-flex;align-items:center;justify-content:center;
-		width:68px;height:68px;border-radius:16px;
+		width:64px;height:64px;border-radius:18px;
 		background:linear-gradient(135deg,#5ea69b,#3d8b80);
-		box-shadow:0 4px 16px rgba(94,166,155,.25);
-		margin:0 auto 1rem;padding:16px;
-		transition:transform .2s ease,box-shadow .2s ease
+		/* Accent ring */
+		box-shadow:
+			0 0 0 4px rgba(94,166,155,.12),
+			0 0 0 8px rgba(94,166,155,.06),
+			0 4px 16px rgba(94,166,155,.2);
+		margin:0 auto 1.2rem;padding:14px;
+		transition:box-shadow .3s ease,transform .25s ease
 	}
 	.login-card .login-logo:hover{
 		transform:scale(1.06);
-		box-shadow:0 6px 22px rgba(94,166,155,.35)
+		box-shadow:
+			0 0 0 4px rgba(94,166,155,.18),
+			0 0 0 10px rgba(94,166,155,.08),
+			0 6px 22px rgba(94,166,155,.3)
 	}
 	.login-card .login-logo svg{width:100%;height:100%;display:block}
 
-	/* === Title (brand font) === */
+	/* ============================================================
+	   Typography
+	   ============================================================ */
 	.login-card .login-title{
 		font-family:'genjyuugothic-medium',-apple-system,'Microsoft Yahei',sans-serif;
-		font-size:1.35rem;font-weight:700;color:#222b36;
-		margin:0 0 .2rem;letter-spacing:.02em
+		font-size:1.35rem;font-weight:700;color:#1a1a2e;
+		margin:0 0 .15rem;letter-spacing:.02em
 	}
 	.login-card .login-subtitle{
-		font-size:.85rem;color:#76838f;margin:0 0 1.8rem
+		font-size:.82rem;color:#8c9098;margin:0 0 1.8rem;
+		font-weight:450;letter-spacing:.01em
 	}
 
-	/* === Form === */
+	/* ============================================================
+	   Form
+	   ============================================================ */
 	.login-card form{text-align:left;width:100%}
 
-	/* === Field === */
-	.login-card .field{
-		margin-bottom:.9rem
-	}
+	.login-card .field{margin-bottom:.85rem}
+
 	.login-card .field label{
-		display:block;font-size:.78rem;font-weight:600;color:rgb(132,119,116);
-		margin-bottom:.3rem;padding-left:.15rem
+		display:block;font-size:.75rem;font-weight:600;
+		color:#5f6b72;margin-bottom:.3rem;padding-left:.2rem;
+		text-transform:uppercase;letter-spacing:.04em
 	}
 
-	/* === Input wrap + icon === */
+	/* ============================================================
+	   Input wrapper + SVG icon
+	   ============================================================ */
 	.login-card .field .input-wrap{
 		position:relative;display:flex;align-items:center
 	}
 	.login-card .field .input-wrap .icon{
-		position:absolute;left:12px;z-index:1;
+		position:absolute;left:13px;z-index:2;
 		display:flex;align-items:center;justify-content:center;
 		width:18px;height:18px;pointer-events:none;
-		transition:transform .2s ease
+		transition:transform .25s ease
 	}
 	.login-card .field .input-wrap .icon svg{
 		display:block;width:17px;height:17px;
-		fill:none;stroke:#76838f;stroke-width:2;
+		fill:none;stroke:#9ca3af;stroke-width:1.8;
 		stroke-linecap:round;stroke-linejoin:round;
-		transition:stroke .2s ease
+		transition:stroke .25s ease
 	}
 
-	/* === Input (matching theme: #f8f8f8 bg, #e4eaec border, 8px radius) === */
+	/* ============================================================
+	   Input fields — clean & polished
+	   ============================================================ */
 	.login-card input[type="text"],
 	.login-card input[type="password"]{
 		display:block;width:100%;height:2.8rem;
-		padding:0 12px 0 40px;
-		font-size:.92rem;color:#76838f;
-		background:#f8f8f8;border:1px solid #e4eaec;
-		border-radius:8px;outline:none;
-		transition:color 150ms ease,border-color 150ms ease,box-shadow 150ms ease,background 150ms ease
+		padding:0 14px 0 42px;
+		font-size:.9rem;color:#374151;
+		background:#f9fafb;
+		border:1.5px solid #e5e7eb;
+		border-radius:10px;outline:none;
+		transition:all .2s ease
 	}
 	.login-card input:focus{
 		background:#fff;
-		border-color:#948FE1;
-		/* matching theme's exact focus ring: 0 0 6px #948FE1 */
-		box-shadow:0 0 6px #948FE1
+		border-color:#5ea69b;
+		box-shadow:0 0 0 3px rgba(94,166,155,.1),0 1px 3px rgba(0,0,0,.04)
 	}
-	.login-card .field .input-wrap:focus-within .icon svg{
-		stroke:#948FE1
-	}
-	.login-card .field .input-wrap:focus-within .icon{
-		transform:scale(1.08)
-	}
-	.login-card input::placeholder{color:#aaa}
+	.login-card .field .input-wrap:focus-within .icon svg{stroke:#5ea69b}
+	.login-card .field .input-wrap:focus-within .icon{transform:scale(1.06)}
+	.login-card input::placeholder{color:#c4c8cf}
 
-	/* === Error === */
+	/* ============================================================
+	   Error message
+	   ============================================================ */
 	.login-card .errorbox{
-		margin:0 0 1rem;padding:.6rem .9rem;
-		background:rgba(255,125,96,.06);border:1px solid rgba(255,125,96,.2);
-		border-radius:8px;color:#d9534f;font-size:.82rem;
+		margin:0 0 1rem;padding:.65rem 1rem;
+		background:rgba(239,68,68,.05);border:1px solid rgba(239,68,68,.15);
+		border-radius:10px;color:#dc2626;font-size:.8rem;
 		text-align:center;line-height:1.4;
-		animation:shakeIn .4s ease
+		animation:shakeIn .45s ease
 	}
 	@keyframes shakeIn{
 		0%,100%{transform:translateX(0)}
-		20%{transform:translateX(-5px)}
-		40%{transform:translateX(5px)}
-		60%{transform:translateX(-3px)}
-		80%{transform:translateX(3px)}
+		15%{transform:translateX(-6px)}
+		30%{transform:translateX(6px)}
+		45%{transform:translateX(-4px)}
+		60%{transform:translateX(4px)}
+		75%{transform:translateX(-2px)}
 	}
 
-	/* === Sign In Button (matching theme: teal, 8px radius, 35px height) === */
+	/* ============================================================
+	   Sign In button — refined with subtle gradient
+	   ============================================================ */
 	.login-card .cbi-button{
-		display:block;width:100%;height:40px;
-		margin-top:1.2rem;padding:0;
-		font-size:.92rem;font-weight:600;color:#fff;text-align:center;
-		text-transform:uppercase;letter-spacing:.03em;
-		background:linear-gradient(135deg,#5ea69b,#3d8b80);
-		border:none;border-radius:8px;cursor:pointer;
-		box-shadow:0 2px 10px rgba(94,166,155,.2);
-		transition:all .2s ease-in-out
+		display:block;width:100%;height:44px;
+		margin-top:1.1rem;padding:0;
+		font-size:.9rem;font-weight:600;color:#fff;text-align:center;
+		text-transform:uppercase;letter-spacing:.05em;
+		background:linear-gradient(180deg,#5ea69b 0%,#4a8a80 100%);
+		border:none;border-radius:10px;cursor:pointer;
+		box-shadow:
+			0 1px 0 rgba(255,255,255,.15) inset,
+			0 2px 8px rgba(94,166,155,.2),
+			0 1px 2px rgba(0,0,0,.05);
+		transition:all .2s ease
 	}
 	.login-card .cbi-button:hover{
-		background:linear-gradient(135deg,#6db8ad,#4a9489);
-		box-shadow:0 4px 16px rgba(94,166,155,.3);
-		transform:translateY(-1px)
+		background:linear-gradient(180deg,#6db8ad 0%,#5ea69b 100%);
+		box-shadow:
+			0 1px 0 rgba(255,255,255,.2) inset,
+			0 4px 16px rgba(94,166,155,.3),
+			0 2px 4px rgba(0,0,0,.08);
+		transform:translateY(-2px)
 	}
 	.login-card .cbi-button:active{
 		transform:translateY(0);
-		box-shadow:0 1px 6px rgba(94,166,155,.15)
+		box-shadow:
+			0 1px 0 rgba(255,255,255,.1) inset,
+			0 1px 4px rgba(94,166,155,.15)
 	}
 
-	/* === Footer === */
+	/* ============================================================
+	   Footer
+	   ============================================================ */
 	.login-page > footer{
 		position:absolute;bottom:0;left:0;right:0;z-index:0;
-		padding:0 0 24px;text-align:center;
-		color:rgba(255,255,255,.5);font-size:.7rem
+		padding:0 0 26px;text-align:center;
+		color:rgba(255,255,255,.5);font-size:.68rem;
+		letter-spacing:.02em
 	}
 	.login-page > footer a{
 		color:rgba(255,255,255,.6);text-decoration:none;
 		transition:color .2s
 	}
-	.login-page > footer a:hover{color:rgba(255,255,255,.85)}
+	.login-page > footer a:hover{color:rgba(255,255,255,.9)}
 
 	/* ============================================================
-	   Dark mode — matching theme's dark palette exactly
+	   Dark mode
 	   ============================================================ */
 	@media (prefers-color-scheme: dark) {
-		body{color:#fefefe}
-		.login-bg{
-			background:linear-gradient(-45deg,#1a2a26,#0f1e1a,#1a2825,#162520,#1a2a26,#0f1e1a);
-			background-size:400% 400%
-		}
-		.login-bg::after{
-			background:radial-gradient(ellipse at 30% 70%,rgba(255,255,255,.02) 0%,transparent 55%),
-			           radial-gradient(ellipse at 70% 30%,rgba(255,255,255,.01) 0%,transparent 55%),
-			           radial-gradient(ellipse at 50% 50%,rgba(0,0,0,.25) 0%,transparent 70%)
+		body{color:#d8dae0}
+		.login-bg-overlay{
+			background:linear-gradient(180deg,
+				rgba(0,0,0,.55) 0%,
+				rgba(0,0,0,.4) 40%,
+				rgba(0,0,0,.6) 100%)
 		}
 		.login-card{
-			background:rgba(28,30,32,.94);
-			border-color:rgba(94,166,155,.15);
-			box-shadow:3px 3px 3px rgba(0,0,0,.1),
-			            0 8px 32px rgba(0,0,0,.3),
-			            0 2px 8px rgba(0,0,0,.15)
+			background:rgba(22,23,28,.9);
+			border-color:rgba(255,255,255,.08);
+			box-shadow:
+				0 1px 0 rgba(255,255,255,.04) inset,
+				0 0 0 1px rgba(255,255,255,.03),
+				0 4px 8px rgba(0,0,0,.2),
+				0 12px 32px rgba(0,0,0,.35),
+				0 32px 80px rgba(0,0,0,.45)
+		}
+		.login-card::before{
+			background:linear-gradient(90deg,transparent,rgba(94,166,155,.2),transparent)
 		}
 		.login-card:hover{
-			border-color:rgba(94,166,155,.3);
-			box-shadow:3px 3px 3px rgba(0,0,0,.12),
-			            0 12px 40px rgba(0,0,0,.4),
-			            0 4px 12px rgba(0,0,0,.2)
+			box-shadow:
+				0 1px 0 rgba(255,255,255,.05) inset,
+				0 0 0 1px rgba(255,255,255,.04),
+				0 6px 12px rgba(0,0,0,.25),
+				0 16px 40px rgba(0,0,0,.4),
+				0 40px 96px rgba(0,0,0,.5)
 		}
-		.login-card .login-title{color:#fefefe}
+		.login-card .login-title{color:#e8eaf0}
 		.login-card .login-subtitle{color:#8c9098}
 		.login-card .field label{color:#9ca0a8}
 		.login-card input[type="text"],
 		.login-card input[type="password"]{
-			color:#fefefe;background:#2f2f2f;border-color:#4d4d4d
+			color:#d8dae0;background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1)
 		}
 		.login-card input:focus{
-			background:#3a3a3a;border-color:#5ea69b;
-			box-shadow:0 0 6px #5ea69b
+			background:rgba(255,255,255,.08);border-color:#5ea69b;
+			box-shadow:0 0 0 3px rgba(94,166,155,.15),0 1px 3px rgba(0,0,0,.1)
 		}
-		.login-card input::placeholder{color:#666}
-		.login-card .errorbox{background:rgba(255,125,96,.08);border-color:rgba(255,125,96,.15);color:#e8888e}
-		.login-card .field .input-wrap .icon svg{stroke:#6a6d7e}
+		.login-card input::placeholder{color:#555a62}
+		.login-card .errorbox{background:rgba(239,68,68,.08);border-color:rgba(239,68,68,.12);color:#f87171}
+		.login-card .field .input-wrap .icon svg{stroke:#5f636e}
 		.login-card .field .input-wrap:focus-within .icon svg{stroke:#5ea69b}
 	}
 
@@ -280,8 +339,12 @@ http.prepare_content('text/html; charset=UTF-8');
 	   Mobile
 	   ============================================================ */
 	@media screen and (max-width:480px){
-		.login-card{padding:2rem 1.5rem 1.5rem;border-radius:12px}
-		.login-card .login-logo{width:56px;height:56px;border-radius:14px;padding:13px}
+		.login-card{
+			padding:2.2rem 1.5rem 1.6rem;
+			border-radius:16px;
+			max-width:calc(100vw - 2rem)
+		}
+		.login-card .login-logo{width:54px;height:54px;border-radius:15px;padding:11px}
 		.login-card .login-title{font-size:1.2rem}
 		.login-page{padding:1rem}
 	}
@@ -289,11 +352,21 @@ http.prepare_content('text/html; charset=UTF-8');
 </head>
 <body>
 
+<!--
+	Background layers:
+	1. login-bg: local image (default: {{ media }}/images/login-bg.jpg)
+	2. login-bg-fallback: Unsplash landscape (shown if local image missing)
+	3. login-bg-overlay: dark gradient for readability
+	Replace login-bg.jpg with any landscape photo you like.
+-->
+<div class="login-bg"></div>
+<div class="login-bg-fallback"></div>
+<div class="login-bg-overlay"></div>
+
 <div class="login-page">
-	<div class="login-bg"></div>
 
 	<div class="login-card">
-		<!-- Logo — teal gradient icon -->
+		<!-- Logo — teal gradient with double accent ring -->
 		<div class="login-logo">
 			<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
 				<circle cx="12" cy="12" r="10"/>
@@ -302,7 +375,7 @@ http.prepare_content('text/html; charset=UTF-8');
 		</div>
 
 		<div class="login-title">{{ hostname }}</div>
-		<div class="login-subtitle">{{ _('Please sign in') }}</div>
+		<div class="login-subtitle">{{ _('Please sign in to continue') }}</div>
 
 		{% if (errcode): %}
 		<div class="errorbox">{{ _('Invalid username and/or password! Please try again.') }}</div>
