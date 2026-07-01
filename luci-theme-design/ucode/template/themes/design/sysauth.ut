@@ -137,16 +137,10 @@ http.prepare_content('text/html; charset=UTF-8');
 	/* ============================================================
 	   Brand text
 	   ============================================================ */
-	.login-card .brand-name{
-		font-family:'genjyuugothic-medium',-apple-system,'Microsoft Yahei',sans-serif;
-		font-size:1.6rem;font-weight:700;color:#1a1a2e;
-		letter-spacing:.03em;margin:0 0 .6rem
-	}
-	.login-card .brand-name span{color:#5ea69b}
-
 	.login-card .hostname{
-		font-size:.82rem;color:#8c9098;font-weight:450;
-		margin:0 0 1.8rem;letter-spacing:.01em
+		font-family:'genjyuugothic-medium',-apple-system,'Microsoft Yahei',sans-serif;
+		font-size:1.4rem;font-weight:700;color:#1a1a2e;
+		margin:0 0 1.6rem;letter-spacing:.02em
 	}
 
 	/* ============================================================
@@ -320,7 +314,7 @@ http.prepare_content('text/html; charset=UTF-8');
 			max-width:calc(100vw - 2rem)
 		}
 		.login-card .login-logo{width:66px;height:66px;border-radius:17px;padding:15px}
-		.login-card .brand-name{font-size:1.4rem}
+		.login-card .hostname{font-size:1.2rem}
 		.login-page{padding:1rem}
 	}
 </style>
@@ -333,27 +327,16 @@ http.prepare_content('text/html; charset=UTF-8');
 <div class="login-page">
 
 	<div class="login-card">
-		<!-- Logo — ZeroWrt router icon (large) -->
+		<!-- Logo — OpenWrt-style icon -->
 		<div class="login-logo">
-			<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-				<!-- Outer ring — network -->
-				<circle cx="12" cy="12" r="10"/>
-				<!-- Inner node -->
-				<circle cx="12" cy="12" r="4"/>
-				<!-- Connection lines — 4 directions -->
-				<line x1="12" y1="2"  x2="12" y2="8"/>
-				<line x1="12" y1="16" x2="12" y2="22"/>
-				<line x1="2"  y1="12" x2="8"  y2="12"/>
-				<line x1="16" y1="12" x2="22" y2="12"/>
-				<!-- Diagonal connections -->
-				<line x1="4.9" y1="4.9"  x2="9.2" y2="9.2"/>
-				<line x1="14.8" y1="14.8" x2="19.1" y2="19.1"/>
-				<line x1="19.1" y1="4.9"  x2="14.8" y2="9.2"/>
-				<line x1="9.2" y1="14.8" x2="4.9" y2="19.1"/>
+			<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+				<!-- OpenWrt-inspired diamond/chevron logo -->
+				<polygon points="12,2 22,12 12,22 2,12" fill="rgba(255,255,255,.15)"/>
+				<polyline points="8,8 12,12 16,8"/>
+				<polyline points="8,16 12,12 16,16"/>
 			</svg>
 		</div>
 
-		<div class="brand-name">Zero<span>Wrt</span></div>
 		<div class="hostname">{{ hostname }}</div>
 
 		{% if (errcode): %}
