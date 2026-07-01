@@ -288,7 +288,7 @@ http.prepare_content('text/html; charset=UTF-8');
 				0 16px 40px rgba(0,0,0,.4),
 				0 40px 96px rgba(0,0,0,.5)
 		}
-		.login-card .brand-name{color:#e8eaf0}
+		.login-card .hostname{color:#e8eaf0}
 		.login-card .hostname{color:#8c9098}
 		.login-card input[type="text"],
 		.login-card input[type="password"]{
